@@ -1,0 +1,14 @@
+artifact_uri: file:///home/runner/work/Engine-Predictive-Maintenance/Engine-Predictive-Maintenance/mlruns/466948061879278847/306bc38da74e4e10901583243958306c/artifacts
+end_time: 1797674351222
+entry_point_name: ''
+experiment_id: '466948061879278847'
+lifecycle_stage: active
+run_id: 306bc38da74e4e10901583243958306c
+run_name: XGBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797674351216
+status: 3
+tags: []
+user_id: runner

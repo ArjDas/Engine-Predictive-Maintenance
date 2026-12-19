@@ -1,0 +1,14 @@
+artifact_uri: file:///home/runner/work/Engine-Predictive-Maintenance/Engine-Predictive-Maintenance/mlruns/466948061879278847/7da13e37c19f44448844658ca310bf70/artifacts
+end_time: 1797674351186
+entry_point_name: ''
+experiment_id: '466948061879278847'
+lifecycle_stage: active
+run_id: 7da13e37c19f44448844658ca310bf70
+run_name: Decision Tree
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797674351180
+status: 3
+tags: []
+user_id: runner
