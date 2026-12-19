@@ -35,16 +35,32 @@ jobs:
           ls -la
           find . -maxdepth 4 -type f
 
-      - name: Execute ML Notebook
-        run: |
-          jupyter nbconvert --to notebook --execute             ArjunDas_CapstoneProjectAIMLPredictiveMaintenance_Notebook.ipynb             --output executed_notebook.ipynb             --ExecutePreprocessor.timeout=3600
 
-      - name: Push generated updates
+      - name: Execute ML Notebook
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Automated ML pipeline outputs [skip ci]"
-            git push origin main
-          fi
+          python - <<'PY'
+          import nbformat
+
+          notebook = nbformat.read(
+              "ArjunDas_CapstoneProjectAIMLPredictiveMaintenance_Notebook.ipynb",
+              as_version=4
+          )
+
+          compatibility_cell = nbformat.v4.new_code_cell(
+              "import os
+"
+              "import getpass
+"
+              "getpass.getpass = lambda prompt='': os.environ['GH_PAT']
+"
+          )
+
+          notebook.cells.insert(0, compatibility_cell)
+
+          nbformat.write(notebook, "notebook_for_ci.ipynb")
+          PY
+
+          jupyter nbconvert --to notebook --execute             notebook_for_ci.ipynb             --output executed_notebook.ipynb             --ExecutePreprocessor.timeout=3600
+
