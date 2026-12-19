@@ -29,6 +29,12 @@ jobs:
           pip install -r requirements.txt
           pip install nbconvert ipykernel
 
+         - name: Check repository files
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 4 -type f    
+
       - name: Execute ML Notebook
         run: |
           jupyter nbconvert --to notebook --execute             ArjunDas_CapstoneProjectAIMLPredictiveMaintenance_Notebook.ipynb             --output executed_notebook.ipynb             --ExecutePreprocessor.timeout=3600
